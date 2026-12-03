@@ -22,6 +22,7 @@ Don't delegate:
 
 - Quick tasks you can do faster yourself.
 - Anything needing this conversation's context, a judgment call from the user, or secrets.
+- Private or confidential code, unless the user has already allowed it for that repo. Google may use what a job sends and reads to train models, and human reviewers may see it. Check visibility (e.g. `gh repo view --json visibility`) and ask first.
 - Shell work (tests, builds, installs). agy can't run shell commands in the modes below; run them yourself.
 - Deploys, migrations or other irreversible actions.
 
