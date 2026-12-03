@@ -86,6 +86,8 @@ After making a PR, rely solely on GitHub events to know whether CI passes. Don't
 
 In Markdown rendered on GitHub (PR descriptions, comments, issues, etc.), a single newline is rendered as an actual line break. This is off-spec from standard Markdown. So do NOT hard-wrap text to a column width in GitHub Markdown; let paragraphs flow on a single line and only insert newlines where you genuinely want a line break.
 
+On macOS, Google Antigravity CLI (`agy -p`) is installed for handing self-contained jobs to another model. Use it proactively for translation, repo-wide read-only sweeps, web research, and a second review of large changes or whenever you review code. Follow the `agy-delegate` skill for how; never pass `--dangerously-skip-permissions`.
+
 When asked to publish a HTML File: Upload it as a private GitHub Gist, then it's viewable at `https://gisthost.github.io/?<GIST_ID>`.
 
 ```bash

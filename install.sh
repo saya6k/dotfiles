@@ -81,6 +81,9 @@ echo "** Setting up AI agent config"
 mkdir -p ~/.claude
 link "$DOTFILES_DIR/config/AGENTS.md" ~/.claude/CLAUDE.md
 
+mkdir -p ~/.claude/skills
+link "$DOTFILES_DIR/config/claude/skills/agy-delegate" ~/.claude/skills/agy-delegate
+
 # Claude Code settings. ~/.claude/settings.json is also written by Claude Code
 # itself (/config, /model, plugin installs) and holds machine-only keys, so
 # merge the shared keys from config/claude/settings.json instead of linking:
