@@ -4,6 +4,4 @@
 pyvenv.cfg
 pip-selfcheck.json
 .vscode
-.claude/settings.local.json
-
 **/.claude/settings.local.json
