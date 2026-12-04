@@ -64,7 +64,7 @@ brew "yarn"
 brew "zig"
 brew "zoxide"
 brew "zsh"
-brew "filosottile/musl-cross/musl-cross"
+brew "filosottile/musl-cross/musl-cross", trusted: true
 cask "adguard"
 cask "aldente"
 cask "android-commandlinetools"
