@@ -81,6 +81,9 @@ echo "** Setting up AI agent config"
 mkdir -p ~/.claude
 link "$DOTFILES_DIR/config/AGENTS.md" ~/.claude/CLAUDE.md
 
+mkdir -p ~/.local/bin
+link "$DOTFILES_DIR/config/local/bin/agy-git-ro" ~/.local/bin/agy-git-ro
+
 mkdir -p ~/.claude/skills
 link "$DOTFILES_DIR/config/claude/skills/agy-delegate" ~/.claude/skills/agy-delegate
 

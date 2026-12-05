@@ -29,6 +29,7 @@ is moved to `<name>.bak` first, and an existing Oh My Zsh install is left alone.
 - `config/AGENTS.md` is the one instruction file for every agent. It is linked to `~/.claude/CLAUDE.md` (Claude Code reads only that file at user level, not `~/.agents/`).
 - `config/claude/settings.json` holds the Claude Code settings shared across machines. `install.sh` merges it into `~/.claude/settings.json` instead of linking, because Claude Code writes that file itself and it also holds machine-only keys such as `autoMode`. Keys in the repo file win on every run, lists only gain missing items, and every other key is left alone.
 - `config/claude/skills/agy-delegate/` is a Claude Code skill for handing jobs to the Antigravity CLI (`agy -p`, the `antigravity-cli` cask). It is linked into `~/.claude/skills/`.
+- `config/local/bin/agy-git-ro` is a read-only git wrapper (`status`, `diff`, `log`, `show`, `blame`) linked into `~/.local/bin/` so `agy -p` jobs can opt into git inspection via `--settings` without exposing unrestricted `git`.
 - `config/claude/hooks/korean-guard.py` sends a reply back for a Korean rewrite when it comes out mostly in English. It is a Korean port of [claude-code-japanese-guard](https://github.com/minorun365/claude-code-japanese-guard) (Apache-2.0). Set `KOREAN_GUARD_DISABLE=1` to turn it off for `claude -p` scripts.
 
 System preferences are not applied automatically:
