@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Lint shell scripts.
-        run: shellcheck *.sh test/run_test test/check_zsh
+        run: shellcheck *.sh test/run_test test/check_zsh config/local/bin/agy-git-ro
 
   hooks:
     name: Claude Code hooks
@@ -32,6 +32,9 @@ jobs:
 
       - name: Test korean-guard hook.
         run: python3 test/test_korean_guard.py
+
+      - name: Test agy-git-ro wrapper.
+        run: python3 test/test_agy_git_ro.py
 
   linux:
     name: Linux (dev container)
