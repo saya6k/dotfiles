@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build a dev container image and run install.sh inside it.
 #
-# On a Mac `docker` talks to socktainer (see config/AGENTS.md), so this runs as is.
+# On a Mac `docker` talks to socktainer (see config/agents/skills/macos-containers/SKILL.md), so this runs as is.
 set -e
 cd "$(dirname "$0")/.."
 
