@@ -7,6 +7,7 @@
   "switchModelsOnFlag": false,
   "skipWorkflowUsageWarning": true,
   "agentPushNotifEnabled": true,
+  "feedbackDrafts": "off",
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
