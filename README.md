@@ -7,7 +7,7 @@ Shell, git and AI agent config for my Mac, and setup scripts that run automatica
 ```
 Brewfile             Homebrew formulae, casks and Mac App Store apps
 install.sh           Entry point: symlinks config/ into $HOME, then branches by OS
-install-macos.sh     Homebrew + Brewfile + Claude Code
+install-macos.sh     Homebrew + Brewfile + macSandbox + Claude Code
 install-linux.sh     apt packages, GitHub CLI, nvm/Node, Claude Code
 macos-defaults.sh    macOS system preferences (run by hand)
 config/              The files that get symlinked into $HOME
