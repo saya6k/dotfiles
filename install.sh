@@ -20,6 +20,20 @@ link() {
     ln -sfn "$src" "$dest"
 }
 
+# Back up real skill directories outside skills/ (to skills.bak/<name>) so
+# <name>.bak/SKILL.md is never picked up as a duplicate skill during discovery.
+link_skill() {
+    local src="$1" skills_dir="$2" name="$3"
+    local dest="$skills_dir/$name" bak_dir="${skills_dir}.bak"
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+        mkdir -p "$bak_dir"
+        rm -rf "${bak_dir:?}/$name"
+        mv "$dest" "$bak_dir/$name"
+        echo -e "${YELLOW}Backed up $dest -> $bak_dir/$name${NC}"
+    fi
+    ln -sfn "$src" "$dest"
+}
+
 echo -e "${GREEN}Starting dotfiles installation...${NC}"
 
 # Git identity stays out of the repo. Carry it over from an existing ~/.gitconfig
@@ -75,14 +89,20 @@ echo "** Installing uv"
 # a line to the symlinked ~/.zshrc, i.e. to config/.zshrc in this repo.
 curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
 
-# AI agent config (Claude Code)
+# AI agent config (~/.agents is the shared source of truth; Claude Code and
+# Antigravity global entry points link to ~/.agents rather than duplicating paths)
 echo
 echo "** Setting up AI agent config"
-mkdir -p ~/.claude
-link "$DOTFILES_DIR/config/AGENTS.md" ~/.claude/CLAUDE.md
+mkdir -p ~/.agents/skills ~/.claude ~/.gemini
+link "$DOTFILES_DIR/config/agents/AGENTS.md" ~/.agents/AGENTS.md
+link ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
+link ~/.agents/AGENTS.md ~/.gemini/AGENTS.md
+link ~/.agents/skills ~/.claude/skills
 
-mkdir -p ~/.claude/skills
-link "$DOTFILES_DIR/config/claude/skills/agy-delegate" ~/.claude/skills/agy-delegate
+for skill_dir in "$DOTFILES_DIR"/config/agents/skills/*/; do
+    skill=$(basename "$skill_dir")
+    link_skill "${skill_dir%/}" ~/.agents/skills "$skill"
+done
 
 # Claude Code settings. ~/.claude/settings.json is also written by Claude Code
 # itself (/config, /model, plugin installs) and holds machine-only keys, so
