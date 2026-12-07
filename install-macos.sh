@@ -48,6 +48,21 @@ if [ ! -d "/Applications/macSandbox for Windows.app" ]; then
     rm -rf "$tmp"
 fi
 
+# agy-fast plugin for Antigravity. Its installer copies the runtime files to
+# ~/.gemini/config/plugins/agy-fast and enables the plugin; later updates are
+# manual (it only notifies). Needs Node, which nvm provides, so skip without it.
+if [ ! -d ~/.gemini/config/plugins/agy-fast ]; then
+    if command -v agy &> /dev/null && command -v node &> /dev/null; then
+        echo -e "\n${GREEN}Installing agy-fast plugin for Antigravity...${NC}"
+        tmp=$(mktemp -d)
+        git clone --depth 1 https://github.com/INK-Q/agy-fast.git "$tmp/agy-fast"
+        node "$tmp/agy-fast/scripts/install.mjs" install
+        rm -rf "$tmp"
+    else
+        echo -e "\n${YELLOW}Skipping agy-fast: needs agy and node on PATH${NC}"
+    fi
+fi
+
 # Claude Code
 echo -e "\n${GREEN}Installing Claude Code...${NC}"
 curl -fsSL https://claude.ai/install.sh | bash
