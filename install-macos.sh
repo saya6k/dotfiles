@@ -33,6 +33,21 @@ for app in "Caffeine" "Hidden Bar" "CodexBar"; do
     fi
 done
 
+# macSandbox for Windows has no Homebrew cask, so install the latest release DMG.
+# The app is only ad-hoc signed; curl does not set the quarantine flag, so
+# Gatekeeper lets it launch. Updates are manual.
+if [ ! -d "/Applications/macSandbox for Windows.app" ]; then
+    echo -e "\n${GREEN}Installing macSandbox for Windows...${NC}"
+    tmp=$(mktemp -d)
+    url=$(curl -fsSL https://api.github.com/repos/yourtablecloth/macSandbox/releases/latest \
+        | jq -r '.assets[] | select(.name | endswith(".dmg")) | .browser_download_url')
+    curl -fsSL -o "$tmp/macSandbox.dmg" "$url"
+    hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mnt" "$tmp/macSandbox.dmg" > /dev/null
+    ditto "$tmp/mnt/macSandbox for Windows.app" "/Applications/macSandbox for Windows.app"
+    hdiutil detach "$tmp/mnt" -quiet
+    rm -rf "$tmp"
+fi
+
 # Claude Code
 echo -e "\n${GREEN}Installing Claude Code...${NC}"
 curl -fsSL https://claude.ai/install.sh | bash
