@@ -120,13 +120,13 @@ for skill_dir in "$DOTFILES_DIR"/config/agents/skills/*/; do
     link_skill "${skill_dir%/}" ~/.agents/skills "$skill"
 done
 
-# Claude Code settings. ~/.claude/settings.json is also written by Claude Code
-# itself (/config, /model, plugin installs) and holds machine-only keys, so
-# merge the shared keys from config/claude/settings.json instead of linking:
-# repo values win, lists only gain missing items, other keys are left alone.
-mkdir -p ~/.claude/hooks
-link "$DOTFILES_DIR/config/claude/hooks/korean-guard.py" ~/.claude/hooks/korean-guard.py
-python3 - "$DOTFILES_DIR/config/claude/settings.json" <<'EOF'
+# Agent settings files are also written by the agents themselves (/config,
+# /model, plugin installs, trusted workspaces) and hold machine-only keys, so
+# merge the shared keys from the repo copy ($1) into the live file ($2) instead
+# of linking: repo values win, lists only gain missing items, other keys are
+# left alone.
+merge_settings() {
+python3 - "$1" "$2" <<'EOF'
 import json, os, sys
 
 def merge(dst, src):
@@ -138,7 +138,7 @@ def merge(dst, src):
         else:
             dst[key] = value
 
-path = os.path.expanduser("~/.claude/settings.json")
+path = sys.argv[2]
 current = json.load(open(path)) if os.path.exists(path) else {}
 merged = json.loads(json.dumps(current))
 merge(merged, json.load(open(sys.argv[1])))
@@ -148,6 +148,16 @@ if merged != current:
         f.write("\n")
     print("Updated " + path)
 EOF
+}
+
+# Claude Code
+mkdir -p ~/.claude/hooks
+link "$DOTFILES_DIR/config/claude/hooks/korean-guard.py" ~/.claude/hooks/korean-guard.py
+merge_settings "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
+
+# Antigravity CLI: always allow the agy-fast MCP tools
+mkdir -p ~/.gemini/antigravity-cli
+merge_settings "$DOTFILES_DIR/config/antigravity/settings.json" ~/.gemini/antigravity-cli/settings.json
 
 echo
 echo -e "${GREEN}** Done${NC}"
