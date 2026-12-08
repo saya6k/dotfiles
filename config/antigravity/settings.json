@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp(agy-fast_fast/batch_search)",
+      "mcp(agy-fast_fast/quick_outline)",
+      "mcp(agy-fast_fast/read_slices)",
+      "mcp(agy-fast_fast/apply_edits)",
+      "mcp(agy-fast_fast/run_checks)"
+    ]
+  }
+}
