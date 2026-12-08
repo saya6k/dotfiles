@@ -89,6 +89,22 @@ echo "** Installing uv"
 # a line to the symlinked ~/.zshrc, i.e. to config/.zshrc in this repo.
 curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
 
+# hab (Home Assistant Builder CLI). Only fetched when missing: it updates
+# itself in place with `hab update`.
+if [ ! -x ~/.local/bin/hab ]; then
+    echo
+    echo "** Installing hab"
+    case "$(uname -m)" in
+        arm64|aarch64) hab_arch=arm64 ;;
+        *) hab_arch=amd64 ;;
+    esac
+    hab_os=$(uname -s | tr '[:upper:]' '[:lower:]')
+    mkdir -p ~/.local/bin
+    curl -fsSL -o ~/.local/bin/hab \
+        "https://github.com/balloob/home-assistant-build-cli/releases/latest/download/hab-$hab_os-$hab_arch"
+    chmod +x ~/.local/bin/hab
+fi
+
 # AI agent config (~/.agents is the shared source of truth; Claude Code and
 # Antigravity global entry points link to ~/.agents rather than duplicating paths)
 echo
