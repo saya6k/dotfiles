@@ -20,6 +20,12 @@ if [ -f ~/.env ]; then
   set +a
 fi
 
+# Opt into (experimental) code mode per session. It stays off by default because
+# it blocks Claude in Chrome, computer use and Remote Control.
+cc-code() {
+  CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude "$@"
+}
+
 # Claude Code launchers pinned to a specific provider.
 cc-pro() {
   env \
