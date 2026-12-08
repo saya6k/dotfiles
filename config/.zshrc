@@ -20,6 +20,14 @@ if [ -f ~/.env ]; then
   set +a
 fi
 
+# Claude Code runs in (experimental) code mode by default. Set here rather than
+# in settings.json so a launcher can turn it off; Chrome and computer use need it off.
+export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1
+
+cc-web() {
+  CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0 claude --chrome "$@"
+}
+
 # Claude Code launchers pinned to a specific provider.
 cc-pro() {
   env \
