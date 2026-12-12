@@ -159,5 +159,18 @@ merge_settings "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.js
 mkdir -p ~/.gemini/antigravity-cli
 merge_settings "$DOTFILES_DIR/config/antigravity/settings.json" ~/.gemini/antigravity-cli/settings.json
 
+# Obscura headless browser MCP server (macOS only: it comes from the Brewfile).
+# `claude mcp add` fails on an existing name, `agy mcp add` updates in place.
+if command -v obscura >/dev/null 2>&1; then
+    echo
+    echo "** Registering Obscura MCP server"
+    if command -v claude >/dev/null 2>&1 && ! claude mcp get obscura >/dev/null 2>&1; then
+        claude mcp add -s user obscura -- obscura mcp
+    fi
+    if command -v agy >/dev/null 2>&1; then
+        agy mcp add obscura obscura mcp
+    fi
+fi
+
 echo
 echo -e "${GREEN}** Done${NC}"
