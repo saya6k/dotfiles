@@ -89,6 +89,14 @@ echo "** Installing uv"
 # a line to the symlinked ~/.zshrc, i.e. to config/.zshrc in this repo.
 curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
 
+# memo (Apple Notes CLI for the apple-notes skill). The Homebrew formula builds
+# from source and fails with an older CLT on newer macOS, so install via uv.
+if [[ "$OSTYPE" == "darwin"* ]] && [ ! -x ~/.local/bin/memo ]; then
+    echo
+    echo "** Installing memo"
+    ~/.local/bin/uv tool install git+https://github.com/antoniorodr/memo.git
+fi
+
 # hab (Home Assistant Builder CLI). Only fetched when missing: it updates
 # itself in place with `hab update`.
 if [ ! -x ~/.local/bin/hab ]; then
