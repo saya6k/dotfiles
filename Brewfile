@@ -94,6 +94,5 @@ cask "spotify"
 cask "stats"
 cask "steam"
 cask "telegram"
-cask "visual-studio-code"
 cask "wifiman"
 mas "카카오톡", id: 869223134
