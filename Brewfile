@@ -95,4 +95,5 @@ cask "stats"
 cask "steam"
 cask "telegram"
 cask "wifiman"
+cask "zed"
 mas "카카오톡", id: 869223134
