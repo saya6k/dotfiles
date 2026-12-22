@@ -1,0 +1,51 @@
+{
+  "agent": {
+    "enabled": false,
+    "button": false,
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "minimap": {
+    "show": "always"
+  },
+  "base_keymap": "VSCode",
+  "buffer_font_family": "D2Coding",
+  "theme": {
+    "mode": "system",
+    "dark": "Abyss (VS Code)",
+    "light": "Light 2026 (VS Code)"
+  },
+  "icon_theme": "Material Icon Theme",
+  "auto_install_extensions": {
+    "material-icon-theme": true,
+    "vscode-classic-themes": true
+  },
+  "auto_update": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "accessible_mode": true,
+  "disable_ai": true,
+  "terminal": {
+    "font_family": "D2Coding",
+    "scroll_multiplier": 3.0
+  },
+  "languages": {
+    "YAML": {
+      "tab_size": 2,
+      "hard_tabs": false
+    }
+  },
+  "lsp": {
+    "basedpyright": {
+      "settings": {
+        "basedpyright": {
+          "analysis": {
+            "typeCheckingMode": "basic"
+          }
+        }
+      }
+    }
+  }
+}
