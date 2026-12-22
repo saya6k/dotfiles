@@ -70,6 +70,11 @@ if [ ! -d ~/.oh-my-zsh ]; then
     CHSH=no RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
 
+# Zed
+mkdir -p ~/.config/zed
+link "$DOTFILES_DIR/config/zed/settings.json" ~/.config/zed/settings.json
+link "$DOTFILES_DIR/config/zed/keymap.json" ~/.config/zed/keymap.json
+
 # ZSH
 link "$DOTFILES_DIR/config/.zshrc" ~/.zshrc
 
