@@ -43,6 +43,16 @@ echo "Setting macOS defaults..."
 # Developer tools (Terminal, Xcode, ...)                                      #
 ###############################################################################
 
+# Terminal.app: D2Coding (Hangul-aware monospace, from the Brewfile) in the default profile.
+# The font lives inside an archived NSFont blob, so set it through AppleScript.
+osascript <<'EOF'
+tell application "Terminal"
+    set profileName to name of default settings
+    set font name of settings set profileName to "D2Coding"
+    set font size of settings set profileName to 13
+end tell
+EOF
+
 echo "Done. Some settings need a logout or restart to take effect."
 
 # Uncomment once this script actually writes settings:
