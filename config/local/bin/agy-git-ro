@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Read-only git wrapper for unattended `agy -p` jobs.
+# Allows only safe read-only subcommands inside the current git work tree and
+# blocks flags/paths that can execute external commands, write files, or read
+# files outside the repository.
+set -euo pipefail
+
+if [ "$#" -lt 1 ]; then
+    echo "usage: agy-git-ro <status|diff|log|show|blame> [args...]" >&2
+    exit 2
+fi
+
+subcmd="$1"
+shift
+
+case "$subcmd" in
+    status|diff|log|show|blame) ;;
+    *)
+        echo "agy-git-ro: subcommand not allowed: $subcmd" >&2
+        exit 2
+        ;;
+esac
+
+for arg in "$@"; do
+    case "$arg" in
+        --no-index|--no-index=*|--ext-diff|--ext-diff=*|\
+        --textconv|--textconv=*|--paginate|--paginate=*|\
+        --output|--output=*|--contents|--contents=*|\
+        --exec|--exec=*|--git-dir|--git-dir=*|--work-tree|--work-tree=*|\
+        --mailmap-file|--mailmap-file=*|--exclude-from|--exclude-from=*|\
+        -O|-O*|--orderfile|--orderfile=*)
+            echo "agy-git-ro: flag not allowed: $arg" >&2
+            exit 2
+            ;;
+        /*|~*|..|../*|*/..|*/../*)
+            echo "agy-git-ro: path outside repository not allowed: $arg" >&2
+            exit 2
+            ;;
+    esac
+done
+
+clean_env=(
+    env
+    -u GIT_EXTERNAL_DIFF
+    -u GIT_PAGER
+    -u PAGER
+    -u GIT_DIR
+    -u GIT_WORK_TREE
+    -u GIT_INDEX_FILE
+    -u GIT_CONFIG_PARAMETERS
+    -u GIT_CONFIG_COUNT
+    -u GIT_SSH
+    -u GIT_SSH_COMMAND
+)
+
+if ! "${clean_env[@]}" git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "agy-git-ro: must be run inside a git work tree" >&2
+    exit 2
+fi
+
+extra=()
+case "$subcmd" in
+    diff|log|show) extra=(--no-ext-diff --no-textconv) ;;
+esac
+
+exec "${clean_env[@]}" git \
+    --no-pager \
+    -c core.pager=cat \
+    -c diff.external= \
+    -c core.fsmonitor=false \
+    -c core.hooksPath=/dev/null \
+    -c credential.helper= \
+    "$subcmd" ${extra[@]+"${extra[@]}"} ${1+"$@"}

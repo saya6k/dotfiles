@@ -31,6 +31,7 @@ is moved to `<name>.bak` first, and an existing Oh My Zsh install is left alone.
 - `config/claude/settings.json` holds the Claude Code settings shared across machines. `install.sh` merges it into `~/.claude/settings.json` instead of linking, because Claude Code writes that file itself and it also holds machine-only keys such as `autoMode`. Keys in the repo file win on every run, lists only gain missing items, and every other key is left alone.
 - `config/antigravity/settings.json` always allows the five agy-fast MCP tools in the Antigravity CLI. `install.sh` merges it into `~/.gemini/antigravity-cli/settings.json` the same way, so the model choice and `trustedWorkspaces` stay machine-local.
 - On macOS, `install.sh` registers the [Obscura](https://obscura.sh) headless browser (from the `Brewfile`) as the user-scope MCP server `obscura` with `claude mcp add` and `agy mcp add`. The `obscura` skill tells agents when to use its MCP tools or its `fetch`/`scrape` CLI.
+- `config/local/bin/agy-git-ro` is a read-only git wrapper (`status`, `diff`, `log`, `show`, `blame`) linked into `~/.local/bin/` so `agy -p` jobs can opt into git inspection via `--settings` without exposing unrestricted `git`.
 - `config/claude/hooks/korean-guard.py` sends a reply back for a Korean rewrite when it comes out mostly in English. It is a Korean port of [claude-code-japanese-guard](https://github.com/minorun365/claude-code-japanese-guard) (Apache-2.0). Set `KOREAN_GUARD_DISABLE=1` to turn it off for `claude -p` scripts.
 
 System preferences are not applied automatically:

@@ -128,6 +128,9 @@ for skill_dir in "$DOTFILES_DIR"/config/agents/skills/*/; do
     link_skill "${skill_dir%/}" ~/.agents/skills "$skill"
 done
 
+mkdir -p ~/.local/bin
+link "$DOTFILES_DIR/config/local/bin/agy-git-ro" ~/.local/bin/agy-git-ro
+
 # Agent settings files are also written by the agents themselves (/config,
 # /model, plugin installs, trusted workspaces) and hold machine-only keys, so
 # merge the shared keys from the repo copy ($1) into the live file ($2) instead
